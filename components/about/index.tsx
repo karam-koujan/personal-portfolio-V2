@@ -53,7 +53,7 @@ const About = ({ about: { text, skills } }: propsI) => {
           </TextWrapper>
           <ImgWrapper
             $isVisible={isVisible}
-            className="w-[50%] md:w-full md:h-[500px]"
+            className="w-[50%] md:w-full"
           >
             <Image
               src={profileImg}

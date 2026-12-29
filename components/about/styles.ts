@@ -12,10 +12,16 @@ const slideX = keyframes`
 `;
 const Section = styled.section``;
 const ImgWrapper = styled.div<componentI>`
+  align-self: center;
+  height: 450px;
   max-width: 300px;
   position: relative;
   transform: translateX(1000%);
   width: 100%;
+  @media (max-width: 768px) {
+    height: 380px;
+    width: 100%;
+  }
 
   ${({ $isVisible }: componentI) =>
     $isVisible
