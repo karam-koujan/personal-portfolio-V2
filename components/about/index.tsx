@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import profileImg from "../../public/assets/images/profileImg.jpg";
 import { useOnScreen } from "../../hooks/";
@@ -14,7 +16,7 @@ import {
 
 interface aboutI {
   text: string;
-  skills: any[];
+  skills: string[];
 }
 interface propsI {
   about: aboutI;
@@ -30,11 +32,11 @@ const About = ({ about: { text, skills } }: propsI) => {
       className="px-[2rem] md:px-[1rem] pt-[5rem]  "
       ref={ref}
       tabIndex={0}
-    > 
+    >
       <div className="w-full max-w-6xl mx-auto">
         <Title isVisible={isVisible}>About Me</Title>
         <Wrapper className="md:flex-col md:items-center ">
-          <TextWrapper isVisible={isVisible} className="w-[50%] md:w-full">
+          <TextWrapper $isVisible={isVisible} className="w-[50%] md:w-full">
             <Text className="text-color-primary dark:text-color-white">
               {text}
             </Text>
@@ -50,15 +52,15 @@ const About = ({ about: { text, skills } }: propsI) => {
             </TechList>
           </TextWrapper>
           <ImgWrapper
-            isVisible={isVisible}
+            $isVisible={isVisible}
             className="w-[50%] md:w-full md:h-[500px]"
           >
             <Image
               src={profileImg}
-              layout="fill"
+              fill
               placeholder="blur"
-              objectFit="cover"
               alt="karam's image"
+              style={{ objectFit: "cover" }}
             />
           </ImgWrapper>
         </Wrapper>

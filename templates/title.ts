@@ -1,7 +1,9 @@
+"use client";
+
 import styled, { css } from "styled-components";
 import { fadeInUp } from "../styles/animation";
 interface propsI {
-  isVisible?: boolean;
+  $isVisible?: boolean;
 }
 
 const Bullet = styled.span`
@@ -9,13 +11,13 @@ const Bullet = styled.span`
   font-size: var(--size);
   margin-right: 0.5rem;
 `;
-const Title = styled.h2`
+const Title = styled.h2<propsI>`
   font-size: clamp(2rem, 6vw, 3.4rem);
   text-transform: capitalize;
   transform: translateY(100%);
   opacity: 0;
-  ${({ isVisible }: propsI) =>
-    isVisible
+  ${({ $isVisible }: propsI) =>
+    $isVisible
       ? css`
           animation-fill-mode: forwards;
           animation-duration: 0.5s;

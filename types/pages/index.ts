@@ -33,9 +33,14 @@ export  interface introductionI {
     resume: string;
     email: string;
   }
+export interface aboutI {
+    text: string;
+    skills: string[];
+    image?: string;
+  }
 export interface propsI {
     nav: string[];
-    about: any;
+    about: aboutI;
     projects: projectI[];
     articles: articlesI[];
     blogLink: string;

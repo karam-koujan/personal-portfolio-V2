@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import * as Yup from "yup";
 import { useFormik } from "formik";
@@ -7,7 +9,6 @@ import {
   Form as Wrapper,
   Label,
   Section,
-  Send,
   Strong,
   Input,
   Text,
@@ -78,7 +79,7 @@ const Contact = ({
           Contact Me
         </Title>
         <Wrapper
-          isVisible={isVisible}
+          $isVisible={isVisible}
           ref={ref}
           action="https://formsubmit.co/455e550f85f6a23e8191f90a4df86f42"
           method="POST"
@@ -87,7 +88,7 @@ const Contact = ({
         >
           <Strong className="text-color-primary dark:text-color-white">
             Feel free to email me via{" "}
-            <Email href={link} target={link} className="text-color-secondary">
+            <Email href={link} className="text-color-secondary">
               {email}
             </Email>
           </Strong>
@@ -100,7 +101,7 @@ const Contact = ({
           <Input
             type="text"
             name="fullName"
-            error={errors.fullName && touched.fullName}
+            $error={errors.fullName && touched.fullName}
             aria-label="full name"
             onBlur={handleBlur}
             onChange={handleChange}
@@ -117,7 +118,7 @@ const Contact = ({
           <Input
             type="email"
             name="email"
-            error={errors.email && touched.email}
+            $error={errors.email && touched.email}
             aria-label="email"
             onBlur={handleBlur}
             onChange={handleChange}
@@ -131,7 +132,7 @@ const Contact = ({
           </Label>
           <TextArea
             name="message"
-            error={errors.message && touched.message}
+            $error={errors.message && touched.message}
             aria-label="message"
             onBlur={handleBlur}
             onChange={handleChange}
@@ -156,7 +157,7 @@ const Contact = ({
           <Button
             className="self-center justify-self-center py-[10px]"
             type="submit"
-            onClick={handleSubmit}
+            onClick={() => handleSubmit()}
           >
             send
           </Button>

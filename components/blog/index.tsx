@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -20,15 +22,11 @@ import Title from "../../components/common/title";
 
 const Articles = ({ articles, tags }: propsI) => {
   const [selectedTags, setSelectedTags] = React.useState<string[]>([]);
-  const [currentArticles, setCurrentArticles] = React.useState(articles);
-  React.useEffect(() => {
-    const filtredArticles = articles.filter(
-      (ele) =>
-        ele.tags.filter((element: string) => selectedTags.includes(element))
-          .length === selectedTags.length
-    );
-    setCurrentArticles(filtredArticles);
-  }, [selectedTags.length, articles, selectedTags]);
+  const currentArticles = articles.filter(
+    (ele) =>
+      ele.tags.filter((element: string) => selectedTags.includes(element))
+        .length === selectedTags.length
+  );
   const handleSelectTag = (tag: string) => {
     return () => {
       const isClicked = selectedTags.some((ele) => ele === tag);
@@ -63,7 +61,7 @@ const Articles = ({ articles, tags }: propsI) => {
         </div>
         <main className="pb-[14rem]">
           {currentArticles.length > 0 ? (
-            <ArticleWrapper isVisible={true} className="gap-[5%] sm:gap-[2%]">
+            <ArticleWrapper $isVisible={true} className="gap-[5%] sm:gap-[2%]">
               {currentArticles.map(
                 (
                   {
@@ -80,12 +78,10 @@ const Articles = ({ articles, tags }: propsI) => {
                 ) => (
                   <Wrapper key={idx} className="max-w-[21rem]">
                     <Link href={link}>
-                      <a>
-                        <ArticleImg placeholderColor={placeholder}>
+                        <ArticleImg $placeholderColor={placeholder}>
                           <Image
-                            layout="responsive"
-                            height={60}
-                            width={100}
+                            fill
+                            sizes="(max-width: 512px) 100vw, (max-width: 768px) 50vw, 340px"
                             src={image}
                             alt={`${title} image`}
                           />
@@ -116,7 +112,6 @@ const Articles = ({ articles, tags }: propsI) => {
                             </Duration>
                           </ArticleMetaData>
                         </TextWrapper>
-                      </a>
                     </Link>
                   </Wrapper>
                 )

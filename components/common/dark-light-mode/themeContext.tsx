@@ -1,60 +1,152 @@
-import React from 'react';
+"use client";
 
-const getInitialTheme = () => {
-    if (typeof window !== 'undefined' && window.localStorage) {
-        const storedPrefs = window.localStorage.getItem('color-theme');
-        if (typeof storedPrefs === 'string') {
-            return storedPrefs;
-        }
+import React from "react";
 
-        const userMedia = window.matchMedia('(prefers-color-scheme: dark)');
-        if (userMedia.matches) {
-            return 'dark';
-        }
-    }
+const THEME_STORAGE_KEY = "color-theme";
+type Theme = "light" | "dark";
 
-   return 'light' // light theme as the default;
+const themeListeners = new Set<() => void>();
+
+const getSystemTheme = (): Theme => {
+  if (
+    typeof window === "undefined" ||
+    typeof window.matchMedia !== "function"
+  ) {
+    return "light";
+  }
+
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
 };
-interface ThemeContextI {
-    theme:string;
-    setTheme : React.Dispatch<React.SetStateAction<string>>|any
-}
-interface ThemeProviderI{
-    initialTheme:string;
-    children:React.ReactNode;
-}
-export const ThemeContext:React.Context<ThemeContextI> = React.createContext({theme:"light",setTheme:()=>undefined});
 
-export const ThemeProvider = ({ initialTheme, children }:ThemeProviderI) => {
-    const [theme, setTheme] = React.useState(getInitialTheme);
+const getStoredTheme = (): Theme | null => {
+  if (typeof window === "undefined") {
+    return null;
+  }
 
-    const rawSetTheme = (rawTheme:string) => {
-        const root = window.document.documentElement;
-        const isDark = rawTheme === 'dark';
+  try {
+    const storedPrefs = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (storedPrefs === "dark" || storedPrefs === "light") {
+      return storedPrefs;
+    }
+  } catch {
+    return null;
+  }
 
+  return null;
+};
 
-        root.classList.remove(isDark ? 'light' : 'dark');
-        root.classList.add(rawTheme);
+const getThemeSnapshot = (): Theme => getStoredTheme() ?? getSystemTheme();
 
-        localStorage.setItem('color-theme', rawTheme);
+const notifyThemeListeners = () => {
+  themeListeners.forEach((listener) => listener());
+};
+
+const subscribeToTheme = (onStoreChange: () => void) => {
+  themeListeners.add(onStoreChange);
+
+  if (typeof window === "undefined") {
+    return () => {
+      themeListeners.delete(onStoreChange);
     };
+  }
 
-    if (initialTheme) {
-        rawSetTheme(initialTheme);
+  const mediaQuery =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-color-scheme: dark)")
+      : null;
+
+  if (mediaQuery) {
+    if (typeof mediaQuery.addEventListener === "function") {
+      mediaQuery.addEventListener("change", onStoreChange);
+    } else if (typeof mediaQuery.addListener === "function") {
+      mediaQuery.addListener(onStoreChange);
+    }
+  }
+
+  window.addEventListener("storage", onStoreChange);
+
+  return () => {
+    themeListeners.delete(onStoreChange);
+
+    if (mediaQuery) {
+      if (typeof mediaQuery.removeEventListener === "function") {
+        mediaQuery.removeEventListener("change", onStoreChange);
+      } else if (typeof mediaQuery.removeListener === "function") {
+        mediaQuery.removeListener(onStoreChange);
+      }
     }
 
-    React.useEffect(() => {
-        rawSetTheme(theme);
-    }, [theme]);
-
-    return (
-        <ThemeContext.Provider value={{ theme, setTheme }}>
-            {children}
-        </ThemeContext.Provider>
-    );
+    window.removeEventListener("storage", onStoreChange);
+  };
 };
-export const useThemeContext = ()=>{
-	const {theme,setTheme} = React.useContext(ThemeContext)
-        return {theme,setTheme}	
+
+interface ThemeContextI {
+  theme: string;
+  setTheme: React.Dispatch<React.SetStateAction<string>>;
+}
+interface ThemeProviderI {
+  initialTheme?: string;
+  children: React.ReactNode;
 }
 
+export const ThemeContext: React.Context<ThemeContextI> =
+  React.createContext<ThemeContextI>({ theme: "light", setTheme: () => {} });
+
+export const ThemeProvider = ({ initialTheme, children }: ThemeProviderI) => {
+  const getServerTheme = React.useCallback(
+    (): Theme => (initialTheme === "dark" ? "dark" : "light"),
+    [initialTheme]
+  );
+  const theme = React.useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerTheme
+  );
+
+  const setTheme = React.useCallback<
+    React.Dispatch<React.SetStateAction<string>>
+  >(
+    (value) => {
+      const nextTheme = typeof value === "function" ? value(theme) : value;
+      const resolvedTheme: Theme = nextTheme === "dark" ? "dark" : "light";
+
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, resolvedTheme);
+      } catch {
+        // Ignore storage errors (for example, private browsing restrictions).
+      }
+
+      notifyThemeListeners();
+    },
+    [theme]
+  );
+
+  React.useEffect(() => {
+    const root = window.document.documentElement;
+    const isDark = theme === "dark";
+
+    root.classList.remove(isDark ? "light" : "dark");
+    root.classList.add(theme);
+
+    if (theme === getThemeSnapshot()) {
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch {
+        // Ignore storage errors (for example, private browsing restrictions).
+      }
+    }
+  }, [theme]);
+
+  return (
+    <ThemeContext.Provider value={{ theme, setTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
+};
+
+export const useThemeContext = () => {
+  const { theme, setTheme } = React.useContext(ThemeContext);
+  return { theme, setTheme };
+};

@@ -2,18 +2,17 @@ import Link from "next/link";
 const Logo = () => {
   return (
     <Link href="/">
-    <a>
-    <svg
+      <svg
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
       viewBox="0 0 435.36 435.36"
       width={50}
       height={50}
       role="img"
-      arialabelledby="title  desc"
+      aria-labelledby="title desc"
     >
-      <title>karam</title>
-      <desc>a blue circle with white k letter in the center</desc>
+      <title id="title">karam</title>
+      <desc id="desc">a blue circle with white k letter in the center</desc>
       <defs>
         <style
           dangerouslySetInnerHTML={{
@@ -37,8 +36,7 @@ const Logo = () => {
           />
         </g>
       </g>
-    </svg>
-    </a>
+      </svg>
     </Link>
   );
 };

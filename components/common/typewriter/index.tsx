@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect } from "react";
 import Styles from "./styles.module.css";
 
@@ -6,31 +8,27 @@ interface TypeWriterI {
   speed: number;
 }
 const TypeWriter = ({ content, speed }: TypeWriterI) => {
-  const [displayedContent, setDisplayedContent] = useState("");
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
     /*Create a new setInterval and store its id*/
     const animKey = setInterval(() => {
-      setIndex((index) => {
+      setIndex((currentIndex) => {
         /*This setState function will set the index
         to index+1 if there is more content otherwise
-        it will destory this animation*/
-
-        if (index >= content.length - 1) {
+        it will destroy this animation*/
+        if (currentIndex >= content.length - 1) {
           clearInterval(animKey);
-          return index;
+          return currentIndex;
         }
-        return index + 1;
+        return currentIndex + 1;
       });
     }, speed);
-  }, []);
 
-  useEffect(() => {
-    setDisplayedContent(
-      (displayedContent) => displayedContent + content[index]
-    );
-  }, [index]);
+    return () => clearInterval(animKey);
+  }, [content.length, speed]);
+
+  const displayedContent = content.slice(0, index + 1);
 
   return <pre className={Styles["type-writer"]}>{displayedContent}</pre>;
 };

@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -46,7 +48,7 @@ const Articles = ({ articles, blogLink }: propsI) => {
     >
       <div className="mx-auto w-full max-w-6xl">
         <Title isVisible={isVisible}>Articles</Title>
-        <ArticleWrapper isVisible={isVisible}>
+        <ArticleWrapper $isVisible={isVisible}>
           {articles
             .slice(0, 3)
             .map(
@@ -65,12 +67,10 @@ const Articles = ({ articles, blogLink }: propsI) => {
               ) => (
                 <Wrapper key={idx}>
                   <Link href={link}>
-                    <a>
-                      <ArticleImg placeholderColor={placeholder}>
+                      <ArticleImg $placeholderColor={placeholder}>
                         <Image
-                          layout="responsive"
-                          height={60}
-                          width={100}
+                          fill
+                          sizes="(max-width: 512px) 100vw, (max-width: 768px) 50vw, 380px"
                           src={image}
                           alt={`${title} image`}
                         />
@@ -101,7 +101,6 @@ const Articles = ({ articles, blogLink }: propsI) => {
                           </Duration>
                         </ArticleMetaData>
                       </TextWrapper>
-                    </a>
                   </Link>
                 </Wrapper>
               )
@@ -109,10 +108,8 @@ const Articles = ({ articles, blogLink }: propsI) => {
         </ArticleWrapper>
               {true ? (
                 <BtnWrapper className="mt-[2rem]">
-                  <Link href={blogLink} target={blogLink}>
-                    <a>
+                  <Link href={blogLink}>
                       <Button>see more</Button>
-                    </a>
                   </Link>
                 </BtnWrapper>
               ) : null}

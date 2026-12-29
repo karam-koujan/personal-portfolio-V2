@@ -2,8 +2,10 @@ export interface dataI {
     title: string;
     date: string;
     duration: string;
-    introduction:string;
-    image:string;
+    introduction?: string;
+    description?: string;
+    image: string;
+    tags?: string[];
   }
 export interface articleI {
     data: dataI;

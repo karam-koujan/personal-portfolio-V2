@@ -1,6 +1,8 @@
+"use client";
+
 import styled, { css, keyframes } from "styled-components";
 interface componentI {
-  isVisible?: boolean;
+  $isVisible?: boolean;
 }
 const slideX = keyframes`
   to{
@@ -9,13 +11,14 @@ const slideX = keyframes`
    }
 `;
 const Section = styled.section``;
-const ImgWrapper = styled.div`
+const ImgWrapper = styled.div<componentI>`
   max-width: 300px;
+  position: relative;
   transform: translateX(1000%);
   width: 100%;
 
-  ${({ isVisible }: componentI) =>
-    isVisible
+  ${({ $isVisible }: componentI) =>
+    $isVisible
       ? css`
           animation-delay: 1.6s;
           animation-duration: 0.6s;
@@ -65,12 +68,12 @@ const Text = styled.p`
   line-height: 30px;
   margin: 0;
 `;
-const TextWrapper = styled.div`
+const TextWrapper = styled.div<componentI>`
   self-align: center;
   opacity: 0;
   transform: translateY(50%);
-  ${({ isVisible }: componentI) =>
-    isVisible
+  ${({ $isVisible }: componentI) =>
+    $isVisible
       ? `
  transition :opacity .2s 1s ease-out , transform .4s 1s ease-out;
    opacity:1; 
@@ -83,6 +86,7 @@ const Wrapper = styled.div`
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  overflow: hidden;
 `;
 
 export { Section, ImgWrapper, TechList, TechItem, Text, TextWrapper, Wrapper };

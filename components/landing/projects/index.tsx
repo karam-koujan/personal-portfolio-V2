@@ -1,9 +1,12 @@
+"use client";
+
 import * as React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useOnScreen } from "../../../hooks";
 import {
   Project as ProjectWrapper,
+  ProjectActions,
   ProjectImg,
   ProjectTitle,
   Section,
@@ -39,35 +42,36 @@ const Projects = ({ projects }: propsI) => {
     >
       <div className="mx-auto w-full max-w-6xl">
         <Title isVisible={isVisible}>Previous Projects</Title>
-        <Wrapper isVisible={isVisible} className="lg:block md:gap-4">
+        <Wrapper $isVisible={isVisible} className="lg:block md:gap-4">
           {projects.map((projectData, idx) => (
             <ProjectWrapper tabIndex={0} key={idx}>
               <ProjectTitle className="text-color-primary dark:text-color-white">
                 {projectData.title}
               </ProjectTitle>
-              <ProjectImg placeholderColor={projectData.placeholder}>
+              <ProjectImg $placeholderColor={projectData.placeholder}>
                 <Image
-                  layout="responsive"
-                  className="object-cover	 object-center"
-                  height={70}
-                  width={100}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 300px"
                   src={projectData.image}
                   alt={`${projectData.title} image`}
+                  style={{ objectFit: "cover", objectPosition: "center" }}
                 />
               </ProjectImg>
               <Text className="text-color-primary dark:text-color-white">
                 {projectData.text}
               </Text>
-              <button className="text-color-white bg-color-secondary capitalize py-[.2rem] px-[.5rem] text-center font-bold mx-[1rem] border-[1px] transition-all delay-[1000] ease-in hover:bg-color-white hover:text-color-secondary hover:border-color-secondary focus:bg-color-white focus:text-color-secondary focus:border-color-secondary">
-                <Link href={projectData.repo}>
-                  <a target="_blank">code</a>
-                </Link>
-              </button>
-              <button className="text-color-white bg-color-secondary capitalize py-[.2rem] px-[.5rem] text-center font-bold border-[1px] transition-all delay-[1000] ease-in hover:bg-color-white hover:text-color-secondary hover:border-color-secondary focus:bg-color-white focus:text-color-secondary focus:border-color-secondary">
-                <Link href={projectData.link}>
-                  <a target="_blank">demo</a>
-                </Link>
-              </button>
+              <ProjectActions>
+                <button className="text-color-white bg-color-secondary capitalize py-[.2rem] px-[.5rem] text-center font-bold mx-[1rem] border-[1px] transition-all delay-[1000] ease-in hover:bg-color-white hover:text-color-secondary hover:border-color-secondary focus:bg-color-white focus:text-color-secondary focus:border-color-secondary">
+                  <Link href={projectData.repo} target="_blank">
+                    code
+                  </Link>
+                </button>
+                <button className="text-color-white bg-color-secondary capitalize py-[.2rem] px-[.5rem] text-center font-bold border-[1px] transition-all delay-[1000] ease-in hover:bg-color-white hover:text-color-secondary hover:border-color-secondary focus:bg-color-white focus:text-color-secondary focus:border-color-secondary">
+                  <Link href={projectData.link} target="_blank">
+                    demo
+                  </Link>
+                </button>
+              </ProjectActions>
             </ProjectWrapper>
           ))}
         </Wrapper>

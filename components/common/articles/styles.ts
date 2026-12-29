@@ -1,3 +1,5 @@
+"use client";
+
 import styled, { css } from "styled-components";
 import { fadeInUp } from "../../../styles/animation";
 
@@ -29,21 +31,30 @@ const Btn = styled.button`
     margin-left: 2rem;
   }
 `;
-const ArticleImg = styled.div`
-  background-color: ${({ placeholderColor }: { placeholderColor: string }) =>
-    placeholderColor};
+interface ArticleImgPropsI {
+  $placeholderColor: string;
+}
+const ArticleImg = styled.div<ArticleImgPropsI>`
+  background-color: ${({ $placeholderColor }: ArticleImgPropsI) =>
+    $placeholderColor};
   cursor: pointer;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 100 / 60;
   width: 100%;
 `;
 
-const ArticleWrapper = styled.div`
+interface ArticleWrapperPropsI {
+  $isVisible?: boolean;
+}
+const ArticleWrapper = styled.div<ArticleWrapperPropsI>`
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
   opacity: 0;
   padding: 1rem 0 0rem 0;
   transform: translateY(20%);
-  ${({ isVisible }: { isVisible: boolean }) =>
-    isVisible
+  ${({ $isVisible }: ArticleWrapperPropsI) =>
+    $isVisible
       ? css`
           animation-delay: 1s;
           animation-duration: 0.6s;

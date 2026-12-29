@@ -1,7 +1,8 @@
-interface propsI {
-  children: React.ReactNode;
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+
+interface propsI extends ButtonHTMLAttributes<HTMLButtonElement> {
+  children: ReactNode;
   className?: string;
-  [key: string]: any;
 }
 const Button = ({ children, className, ...props }: propsI) => {
   return (

@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import Styles from "./styles.module.css";
 import Typewriter from "typewriter-effect";
@@ -36,14 +38,10 @@ const Introduction = ({
           </p>
           <div className="mt-[2rem] translate-x-[-2%] w-fit flex gap-7 sm:translate-x-0 sm:flex-col sm:items-center sm:m-auto sm:gap-3 sm:mt-[2rem]">
             <Link href={resume}>
-              <a>
-                <Button name="my resume">my resume</Button>
-              </a>
+              <Button name="my resume">my resume</Button>
             </Link>
             <Link href={`mailto:${email}`}>
-              <a>
-                <Button name="get in touch">get in touch</Button>
-              </a>
+              <Button name="get in touch">get in touch</Button>
             </Link>
           </div>
         </div>

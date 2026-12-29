@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { FaSun, FaMoon } from "react-icons/fa";
 import { useThemeContext } from "./themeContext";

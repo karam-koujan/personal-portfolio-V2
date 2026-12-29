@@ -1,25 +1,32 @@
-import { useState, useRef, useEffect } from "react";
-export const useOnScreen = (options: {
-  rootMargin: string;
-  threshold: number;
-}):[boolean,((instance: HTMLElement | null) => void)
-  | React.RefObject<HTMLElement>
-  | null
-  | undefined]=> {
-  const ref = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
+import { useCallback, useEffect, useRef, useState } from "react";
 
-  useEffect(():(()=>void) => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsVisible(true);
-      }
-    }, options);
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-    return () => (ref.current ? observer.unobserve(ref.current) : null);
-  }, [ref, options]);
+export const useOnScreen = (
+  options: IntersectionObserverInit
+): [boolean, (node: HTMLElement | null) => void] => {
+  const nodeRef = useRef<HTMLElement | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const { root, rootMargin, threshold } = options;
+
+  const ref = useCallback((node: HTMLElement | null) => {
+    nodeRef.current = node;
+  }, []);
+
+  useEffect(() => {
+    const element = nodeRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { root, rootMargin, threshold }
+    );
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [root, rootMargin, threshold]);
 
   return [isVisible, ref];
 };

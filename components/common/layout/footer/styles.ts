@@ -1,3 +1,5 @@
+"use client";
+
 import styled from "styled-components";
 import { fadeInDown } from "../../../../styles/animation";
 export const SocialMediaLinks = styled.div`
