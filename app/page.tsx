@@ -54,11 +54,10 @@ export default async function Home() {
   ] = await Promise.all([
     parseMdFileToObj<{ nav: string[] }>([...commonPath, "nav", "nav.md"]),
     parseMdFileToObj<aboutI>([...commonPath, "about", "about.md"]),
-    parseMdFileToObj<{ projects: projectI[] }>([
-      ...commonPath,
-      "projects",
-      "projects.md",
-    ]),
+    parseMdFileToObj<{
+      projects: projectI[];
+      mlAndSystemProjects: projectI[];
+    }>([...commonPath, "projects", "projects.md"]),
     parseMdFileToObj<{ articles: articlesI[]; blogLink: string }>([
       ...commonPath,
       "articles",
@@ -76,7 +75,16 @@ export default async function Home() {
     <Layout nav={navData.data.nav}>
       <Introduction introduction={introductionData.data} />
       <About about={aboutData.data} />
-      <Projects projects={projectsData.data.projects} />
+      <Projects
+        id="projects"
+        title="Full Stack Projects"
+        projects={projectsData.data.projects}
+      />
+      <Projects
+        id="ml-projects"
+        title="ML and System Projects"
+        projects={projectsData.data.mlAndSystemProjects}
+      />
       <Articles
         articles={articlesData.data.articles}
         blogLink={articlesData.data.blogLink}

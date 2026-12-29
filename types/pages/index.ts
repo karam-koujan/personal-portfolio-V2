@@ -42,6 +42,7 @@ export interface propsI {
     nav: string[];
     about: aboutI;
     projects: projectI[];
+    mlAndSystemProjects: projectI[];
     articles: articlesI[];
     blogLink: string;
     contact: contactI;

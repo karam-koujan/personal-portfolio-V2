@@ -1,6 +1,6 @@
 ---
 image: "../../../assets/images/profileImg.jpg"
-text: My name is karam  koujan from morocco, a front end developer who specializes in javascript technologies, I have experience in building complete websites using JAM and MERN stacks. I love writing clean readable code that's easy to maintaine over time.
+text: My name is Karam Koujan, from Morocco. I learned C/C++ at 1337 Coding School and work across frontend and full-stack development with React, Next.js, TypeScript and Node.js. I also explore systems programming and machine learning fundamentals. I've implemented ML concepts from scratch, including a Mini-PyTorch with tensors, computational graphs and automatic differentiation. I use AI coding assistants where they help, but I don't rely on them blindly — I like understanding what's happening under the hood, from the event loop to memory management. I'm currently exploring LLM architecture, inference optimization and AI infrastructure as areas of ongoing learning.
 skills:
   [
     HTML & CSS3,
@@ -12,8 +12,12 @@ skills:
     React-query,
     Tailwind,
     Node.js,
-    MongoDb,
     Express,
+    MongoDb,
+    C / C++,
+    Python,
+    Machine Learning,
+    PyTorch,
     Git,
     Docker,
   ]

@@ -86,4 +86,37 @@ projects:
         ["MongoDb", "Express", "React.js", "Styled-components", "React-query"],
     }
   ]
+mlAndSystemProjects:
+  [
+    {
+      title: Mini-PyTorch,
+      image: "/assets/images/mini-pytorch.png",
+      link: "",
+      embedLink: "",
+      repo: "https://github.com/karam-koujan/mini-pytorch",
+      text: "A from-scratch implementation of core PyTorch concepts, including tensors, computational graphs and automatic differentiation, built to understand how deep learning frameworks work under the hood.",
+      placeholder: "#4b6cc1",
+      techs: ["Python", "Machine Learning", "Autograd", "Neural Networks"],
+    },
+    {
+      title: Minishell,
+      image: "/assets/images/minishell.png",
+      link: "",
+      embedLink: "",
+      repo: "https://github.com/karam-koujan/minishell",
+      text: "A Unix shell implementation written in C, handling command parsing, pipes, redirections, environment variables and built-in commands.",
+      placeholder: "#262626",
+      techs: ["C", "Unix", "Shell", "Parsing"],
+    },
+    {
+      title: Cub3D,
+      image: "/assets/images/cub3d.png",
+      link: "",
+      embedLink: "",
+      repo: "https://github.com/Youssef-Nini/cube3D",
+      text: "A raycasting 3D engine written in C, inspired by Wolfenstein 3D.",
+      placeholder: "#6e7051",
+      techs: ["C", "Raycasting", "Graphics", "Game Engine"],
+    }
+  ]
 ---

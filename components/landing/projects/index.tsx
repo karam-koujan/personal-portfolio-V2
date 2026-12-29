@@ -26,22 +26,28 @@ interface projectI {
 }
 interface propsI {
   projects: projectI[];
+  title?: string;
+  id?: string;
 }
 
-const Projects = ({ projects }: propsI) => {
+const Projects = ({
+  projects,
+  title = "Full Stack Projects",
+  id = "projects",
+}: propsI) => {
   const [isVisible, ref] = useOnScreen({
     rootMargin: "0px 0px 0px 0px",
     threshold: 0.2,
   });
   return (
     <Section
-      id="projects"
+      id={id}
       className="px-[2rem]  md:px-[1rem] pt-[4.5rem]"
       ref={ref}
       tabIndex={0}
     >
       <div className="mx-auto w-full max-w-6xl">
-        <Title isVisible={isVisible}>Previous Projects</Title>
+        <Title isVisible={isVisible}>{title}</Title>
         <Wrapper $isVisible={isVisible} className="lg:block md:gap-4">
           {projects.map((projectData, idx) => (
             <ProjectWrapper tabIndex={0} key={idx}>
@@ -61,16 +67,20 @@ const Projects = ({ projects }: propsI) => {
                 {projectData.text}
               </Text>
               <ProjectActions>
-                <button className="text-color-white bg-color-secondary capitalize py-[.2rem] px-[.5rem] text-center font-bold mx-[1rem] border-[1px] transition-all delay-[1000] ease-in hover:bg-color-white hover:text-color-secondary hover:border-color-secondary focus:bg-color-white focus:text-color-secondary focus:border-color-secondary">
-                  <Link href={projectData.repo} target="_blank">
-                    code
-                  </Link>
-                </button>
-                <button className="text-color-white bg-color-secondary capitalize py-[.2rem] px-[.5rem] text-center font-bold border-[1px] transition-all delay-[1000] ease-in hover:bg-color-white hover:text-color-secondary hover:border-color-secondary focus:bg-color-white focus:text-color-secondary focus:border-color-secondary">
-                  <Link href={projectData.link} target="_blank">
-                    demo
-                  </Link>
-                </button>
+                {projectData.repo ? (
+                  <button className="text-color-white bg-color-secondary capitalize py-[.2rem] px-[.5rem] text-center font-bold mx-[1rem] border-[1px] transition-all delay-[1000] ease-in hover:bg-color-white hover:text-color-secondary hover:border-color-secondary focus:bg-color-white focus:text-color-secondary focus:border-color-secondary">
+                    <Link href={projectData.repo} target="_blank">
+                      code
+                    </Link>
+                  </button>
+                ) : null}
+                {projectData.link ? (
+                  <button className="text-color-white bg-color-secondary capitalize py-[.2rem] px-[.5rem] text-center font-bold border-[1px] transition-all delay-[1000] ease-in hover:bg-color-white hover:text-color-secondary hover:border-color-secondary focus:bg-color-white focus:text-color-secondary focus:border-color-secondary">
+                    <Link href={projectData.link} target="_blank">
+                      demo
+                    </Link>
+                  </button>
+                ) : null}
               </ProjectActions>
             </ProjectWrapper>
           ))}
